@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Resume Analysis Report</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<nav>
+
+    <div class="logo">
+        🤖 ResumeAI
+    </div>
+
+</nav>
+
+<div class="result-container">
+
+    <h1 class="report-title">
+        Resume Analysis Report
+    </h1>
+
+    <button onclick="window.print()"
+            class="download-btn">
+
+        📄 Download Report
+
+    </button>
+
+    <!-- ATS SCORE -->
+
+    <div class="ats-card">
+
+    <!-- ATS SCORE -->
+
+    <div class="ats-card">
+
+        <div class="score-circle
+        {% if score < 40 %}
+        red
+        {% elif score < 70 %}
+        orange
+        {% else %}
+        green
+        {% endif %}
+        ">
+
+            {{ score }}%
+
+        </div>
+
+        <h2>ATS Score</h2>
+
+        <p>
+            Resume compatibility score based on detected skills.
+        </p>
+
+        <h3 style="margin-top:15px;">
+            {{ ats_level }}
+        </h3>
+
+    </div>
+    <div class="section-card">
+
+    <h2>🎯 Job Description Match</h2>
+
+    <h1>{{ match_score }}%</h1>
+
+    <p>
+        Resume matches the provided job description.
+    </p>
+
+    <br>
+
+    <div class="skills-container">
+
+        {% for skill in matching_skills %}
+
+        <span class="skill-pill">
+
+            ✓ {{ skill }}
+
+        </span>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+    <!-- QUICK STATS -->
+
+    <div class="stats-grid">
+
+        <div class="stat-box">
+
+            <h2>{{ skills_found }}</h2>
+
+            <p>Skills Found</p>
+
+        </div>
+
+        <div class="stat-box">
+
+            <h2>{{ missing_count }}</h2>
+
+            <p>Missing Skills</p>
+
+        </div>
+
+        <div class="stat-box">
+
+            <h2>{{ ats_level }}</h2>
+
+            <p>Resume Rating</p>
+
+        </div>
+
+    </div>
+    <div class="section-card">
+
+    <h2>📄 Resume Sections Detected</h2>
+
+    <div class="skills-container">
+
+        {% for section in sections %}
+
+        <span class="skill-pill">
+            ✓ {{ section.title() }}
+        </span>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+<!-- STRENGTHS & IMPROVEMENTS -->
+
+<div class="strength-grid">
+
+    <div class="section-card">
+
+        <h2>💪 Strengths</h2>
+
+        {% for item in strengths %}
+
+        <p class="strength-item">
+            ✓ {{ item }}
+        </p>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="section-card">
+
+        <h2>⚠ Areas To Improve</h2>
+
+        {% for item in improvements %}
+
+        <p class="improvement-item">
+            • {{ item }}
+        </p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+    <!-- DETECTED SKILLS -->
+
+    <div class="section-card">
+
+        <h2>💪 Detected Skills</h2>
+
+        <div class="skills-container">
+
+            {% for skill in skills %}
+
+            <span class="skill-pill">
+
+                {{ skill }}
+
+            </span>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    <!-- RECOMMENDED SKILLS -->
+
+    <div class="section-card">
+
+        <h2>🚀 Recommended Skills To Learn</h2>
+
+        <div class="skills-container">
+
+            {% for skill in missing %}
+
+            <span class="missing-pill">
+
+                {{ skill }}
+
+            </span>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+    <!-- RESUME STRUCTURE -->
+
+<div class="section-card">
+
+    <h2>📄 Resume Structure Analysis</h2>
+
+    <div class="skills-container">
+
+        {% for section in sections %}
+
+        <span class="skill-pill">
+
+            ✓ {{ section.title() }}
+
+        </span>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+    <!-- CAREER PATHS -->
+
+    <!-- CAREER PATHS -->
+
+<div class="section-card">
+
+    <h2>🎯 Recommended Career Paths</h2>
+
+    <div class="career-grid">
+
+        {% for career in career_paths %}
+
+        <div class="career-card">
+
+            {% if career == "AI Engineer" %}
+                🤖
+            {% elif career == "Machine Learning Engineer" %}
+                🧠
+            {% elif career == "Python Developer" %}
+                🐍
+            {% elif career == "Data Analyst" %}
+                📊
+            {% else %}
+                💼
+            {% endif %}
+
+            <br><br>
+
+            {{ career }}
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+    <!-- LEARNING ROADMAP -->
+
+    <div class="section-card">
+
+        <h2>📚 Suggested Learning Roadmap</h2>
+
+        <div class="career-grid">
+
+            <div class="career-card">
+                Step 1<br><br>
+                Learn SQL
+            </div>
+
+            <div class="career-card">
+                Step 2<br><br>
+                Learn React
+            </div>
+
+            <div class="career-card">
+                Step 3<br><br>
+                Learn AWS
+            </div>
+
+            <div class="career-card">
+                Step 4<br><br>
+                Build Projects
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- AI REVIEW -->
+
+    <div class="section-card">
+
+        <div class="ai-review">
+
+            <div class="ai-header">
+
+                🤖 AI Resume Review
+
+            </div>
+
+            <div class="ai-content">
+
+                <pre>{{ feedback }}</pre>
+
+            </div>
+
+        </div>
+
+    </div>
+    <div class="stats-grid">
+
+    <div class="section-card">
+
+        <h2>💪 Strengths</h2>
+
+        {% for item in strengths %}
+
+        <p>✓ {{ item }}</p>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="section-card">
+
+        <h2>⚠ Areas to Improve</h2>
+
+        {% for item in improvements %}
+
+        <p>• {{ item }}</p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+<div class="section-card">
+
+    <h2>🎯 Job Description Match</h2>
+
+    <h1>{{ match_score }}%</h1>
+
+    {% for skill in matching %}
+
+    <p>✓ {{ skill }}</p>
+
+    {% endfor %}
+
+</div>
+<button onclick="window.print()">
+    📄 Download Report
+</button>
+
+</div>
+
+</body>
+
+</html>

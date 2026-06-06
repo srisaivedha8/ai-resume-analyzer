@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ResumeAI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+
+    <nav>
+
+        <div class="logo">
+            🤖 ResumeAI
+        </div>
+
+        <div class="nav-links">
+
+            <a href="#features">Features</a>
+
+            <a href="#howitworks">How It Works</a>
+
+            <a href="#about">About</a>
+
+        </div>
+
+    </nav>
+
+    <!-- Hero Section -->
+
+    <!-- Hero Section -->
+
+<section class="hero">
+
+    <div class="badge">
+        AI Powered ATS Scanner
+    </div>
+
+    <h1>
+        AI-Powered Resume Analysis
+    </h1>
+
+    <p>
+        Upload your resume and receive ATS scoring,
+        skill gap analysis, career recommendations,
+        and professional feedback instantly.
+    </p>
+
+    <div class="upload-card">
+
+        <form action="/analyze"
+              method="POST"
+              enctype="multipart/form-data">
+
+            <label class="upload-label">
+
+                <div class="upload-icon">
+                    📄
+                </div>
+
+                <div class="upload-title">
+                    Upload Your Resume
+                </div>
+
+                <div class="upload-subtitle">
+                    Click here to select a PDF file
+                </div>
+
+                <input
+                    type="file"
+                    id="resume"
+                    name="resume"
+                    accept=".pdf"
+                    required>
+
+            </label>
+            <div class="job-box">
+
+    <textarea
+        name="job_description"
+        placeholder="Paste Job Description Here (Optional)"
+        rows="6"></textarea>
+
+</div>
+
+            <button type="submit">
+                Analyze Resume →
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+    <!-- Features -->
+
+    <section id="features" class="features">
+
+        <h2>Why Use ResumeAI?</h2>
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+                <h3>📊 ATS Score</h3>
+                <p>
+                    Analyze resume compatibility with modern ATS systems.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <h3>🧠 Skill Detection</h3>
+                <p>
+                    Automatically detect technical and professional skills.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <h3>🚀 Career Guidance</h3>
+                <p>
+                    Get recommendations to improve your career profile.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- How It Works -->
+
+    <section id="howitworks" class="how-section">
+
+        <h2>How It Works</h2>
+
+        <div class="steps">
+
+            <div class="step-card">
+                <span>1</span>
+                <h3>Upload Resume</h3>
+                <p>Select your PDF resume.</p>
+            </div>
+
+            <div class="step-card">
+                <span>2</span>
+                <h3>AI Analysis</h3>
+                <p>ResumeAI scans skills and ATS keywords.</p>
+            </div>
+
+            <div class="step-card">
+                <span>3</span>
+                <h3>Get Report</h3>
+                <p>Receive detailed recommendations.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- About -->
+
+    <section id="about" class="about">
+
+        <h2>About ResumeAI</h2>
+
+        <p>
+            ResumeAI helps students and professionals improve
+            their resumes using ATS analysis, skill detection,
+            and AI-driven career recommendations.
+        </p>
+
+    </section>
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>
+            © 2026 ResumeAI | Built with Python, Flask & AI
+        </p>
+
+    </footer>
+<script>
+
+const fileInput =
+document.getElementById("resume");
+
+const uploadTitle =
+document.querySelector(".upload-title");
+
+const uploadSubtitle =
+document.querySelector(".upload-subtitle");
+
+fileInput.addEventListener(
+    "change",
+    function(){
+
+        if(this.files.length > 0){
+
+            uploadTitle.textContent =
+            this.files[0].name;
+
+            uploadSubtitle.textContent =
+            "File selected successfully ✓";
+
+        }
+
+    }
+);
+
+</script>
+</body>
+
+</html>
